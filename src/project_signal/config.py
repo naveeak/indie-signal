@@ -98,6 +98,24 @@ class Settings(BaseSettings):
     schedule_briefing: str = "20:00"
     schedule_weekly: str = "Sun 10:00"
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _normalize_database_url(cls, value: object) -> object:
+        """Accept the URL forms cloud providers commonly hand out.
+
+        SQLAlchemy no longer ships a ``postgres`` dialect. PostgreSQL URLs
+        without an explicit driver must use the installed Psycopg 3 driver.
+        """
+        if not isinstance(value, str):
+            return value
+        url = value.strip()
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url[len(prefix) :]
+        if url.startswith("postgresql+psycopg2://"):
+            return "postgresql+psycopg://" + url[len("postgresql+psycopg2://") :]
+        return url
+
     @field_validator("ai_input_price_per_mtok", "ai_output_price_per_mtok", mode="before")
     @classmethod
     def _empty_price_is_unknown(cls, value: object) -> object:
