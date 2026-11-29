@@ -291,7 +291,7 @@ Notes:
 ```bash
 cd ~/indie-signal
 
-docker compose -f docker-compose.vm.yml config
+docker compose -f docker-compose.vm.yml config --quiet
 docker compose -f docker-compose.vm.yml build
 docker compose -f docker-compose.vm.yml run --rm migrate
 
