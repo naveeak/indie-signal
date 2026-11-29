@@ -1,0 +1,77 @@
+# Project Signal on a single GCP VM with an external PostgreSQL endpoint.
+#
+# Use this file instead of docker-compose.yml when PostgreSQL is managed
+# outside the Compose project (for example Cloud SQL through the Cloud SQL
+# Auth Proxy). DATABASE_URL must be set in .env.
+#
+#   docker compose -f docker-compose.vm.yml build
+#   docker compose -f docker-compose.vm.yml run --rm migrate
+#   docker compose -f docker-compose.vm.yml up -d worker
+#   docker compose -f docker-compose.vm.yml --profile bot up -d bot
+#
+# The bot is behind the "bot" profile so a worker-only deployment does not
+# fail when TELEGRAM_BOT_TOKEN is not configured yet.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  migrate:
+    build: .
+    init: true
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      PROJECT_SIGNAL_ROOT: /app
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    networks:
+      - signal
+    logging: *default-logging
+
+  worker:
+    build: .
+    init: true
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      PROJECT_SIGNAL_ROOT: /app
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+    command: ["signal", "worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    networks:
+      - signal
+    logging: *default-logging
+
+  bot:
+    build: .
+    init: true
+    profiles: ["bot"]
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      PROJECT_SIGNAL_ROOT: /app
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+    command: ["signal", "bot"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    networks:
+      - signal
+    logging: *default-logging
+
+networks:
+  signal:
+    name: signal_vm
+    driver: bridge

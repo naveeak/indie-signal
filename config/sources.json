@@ -1,0 +1,180 @@
+{
+  "rss": [
+    {
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "publisher": "US Federal Reserve",
+      "source_type": "official",
+      "reliability_notes": "Primary central-bank press releases."
+    },
+    {
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "publisher": "European Central Bank",
+      "source_type": "official",
+      "reliability_notes": "Primary ECB press releases."
+    },
+    {
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "publisher": "US Securities and Exchange Commission",
+      "source_type": "official",
+      "reliability_notes": "Primary US securities regulator releases."
+    },
+    {
+      "url": "https://www.whitehouse.gov/feed/",
+      "publisher": "The White House",
+      "source_type": "official",
+      "reliability_notes": "Official US executive-branch statements; attributed claims."
+    },
+    {
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "publisher": "European Commission",
+      "source_type": "official",
+      "reliability_notes": "Official EU Commission press material."
+    },
+    {
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "publisher": "UN News",
+      "source_type": "official",
+      "reliability_notes": "UN institutional news service."
+    },
+    {
+      "url": "https://www.imf.org/en/News/RSS?Language=eng",
+      "publisher": "International Monetary Fund",
+      "source_type": "official",
+      "reliability_notes": "IMF institutional releases and analysis."
+    },
+    {
+      "url": "https://www.worldbank.org/en/news/rss",
+      "publisher": "World Bank",
+      "source_type": "official",
+      "reliability_notes": "World Bank institutional news."
+    },
+    {
+      "url": "https://www.bis.org/list/press_releases/rss.xml",
+      "publisher": "Bank for International Settlements",
+      "source_type": "official",
+      "reliability_notes": "BIS central-bank research and releases."
+    },
+    {
+      "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+      "publisher": "Reserve Bank of India",
+      "source_type": "official",
+      "reliability_notes": "Primary Indian central-bank releases."
+    },
+    {
+      "url": "https://www.csis.org/analysis/feed",
+      "publisher": "Center for Strategic and International Studies",
+      "source_type": "think_tank",
+      "reliability_notes": "Think-tank analysis; institutional perspective noted."
+    },
+    {
+      "url": "https://www.brookings.edu/feed/",
+      "publisher": "Brookings Institution",
+      "source_type": "think_tank",
+      "reliability_notes": "Think-tank analysis; institutional perspective noted."
+    },
+    {
+      "url": "https://www.chathamhouse.org/rss.xml",
+      "publisher": "Chatham House",
+      "source_type": "think_tank",
+      "reliability_notes": "Think-tank analysis; institutional perspective noted."
+    },
+    {
+      "url": "https://www.rand.org/news/press.xml",
+      "publisher": "RAND Corporation",
+      "source_type": "think_tank",
+      "reliability_notes": "RAND press releases and research announcements."
+    },
+    {
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "publisher": "BBC News",
+      "source_type": "news",
+      "reliability_notes": "General news; corroborate consequential claims."
+    },
+    {
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "publisher": "Al Jazeera",
+      "source_type": "news",
+      "reliability_notes": "General news; corroborate consequential claims."
+    },
+    {
+      "url": "https://www.thehindu.com/news/feeder/default.rss",
+      "publisher": "The Hindu",
+      "source_type": "news",
+      "reliability_notes": "Indian and international reporting."
+    },
+    {
+      "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
+      "publisher": "Business Standard",
+      "source_type": "news",
+      "reliability_notes": "Indian business and policy reporting."
+    },
+    {
+      "url": "https://rss.dw.com/rdf/rss-en-world",
+      "publisher": "Deutsche Welle",
+      "source_type": "news",
+      "reliability_notes": "General news; corroborate consequential claims."
+    },
+    {
+      "url": "https://www.politico.eu/feed/",
+      "publisher": "Politico Europe",
+      "source_type": "news",
+      "reliability_notes": "EU policy reporting."
+    },
+    {
+      "url": "https://breakingdefense.com/feed/",
+      "publisher": "Breaking Defense",
+      "source_type": "news",
+      "reliability_notes": "Defence-industry reporting; check primary contracts."
+    },
+    {
+      "url": "https://www.mining.com/feed/",
+      "publisher": "Mining.com",
+      "source_type": "news",
+      "reliability_notes": "Critical-minerals and mining reporting."
+    },
+    {
+      "url": "https://oilprice.com/rss/main",
+      "publisher": "OilPrice.com",
+      "source_type": "news",
+      "reliability_notes": "Energy-market reporting; treat commentary cautiously."
+    }
+  ],
+  "gdelt": [
+    {
+      "query": "(\"export controls\" OR sanctions) (semiconductor OR chip OR technology)",
+      "label": "technology-export-controls"
+    },
+    {
+      "query": "(\"critical minerals\" OR lithium OR cobalt OR \"rare earth\")",
+      "label": "critical-minerals"
+    },
+    {
+      "query": "(\"supply chain\" OR reshoring OR \"friend-shoring\")",
+      "label": "supply-chains"
+    },
+    {
+      "query": "(defence OR defense) (procurement OR \"arms deal\" OR contract)",
+      "label": "defence-procurement"
+    },
+    {
+      "query": "(India AND (policy OR economy OR trade OR defence))",
+      "label": "india"
+    },
+    {
+      "query": "(\"central bank\" OR \"interest rate\" OR currency OR debt)",
+      "label": "finance"
+    },
+    {
+      "query": "(\"energy security\" OR LNG OR pipeline OR grid)",
+      "label": "energy"
+    },
+    {
+      "query": "(\"artificial intelligence\" OR \"AI regulation\") (policy OR law OR governance)",
+      "label": "ai-policy"
+    },
+    {
+      "query": "(tariff OR \"industrial policy\" OR subsidy) (trade OR manufacturing)",
+      "label": "trade-industrial-policy"
+    }
+  ]
+}
