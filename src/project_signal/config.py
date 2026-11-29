@@ -109,12 +109,19 @@ class Settings(BaseSettings):
         if not isinstance(value, str):
             return value
         url = value.strip()
-        for prefix in ("postgres://", "postgresql://"):
-            if url.startswith(prefix):
-                return "postgresql+psycopg://" + url[len(prefix) :]
-        if url.startswith("postgresql+psycopg2://"):
-            return "postgresql+psycopg://" + url[len("postgresql+psycopg2://") :]
-        return url
+        scheme, separator, rest = url.partition("://")
+        if not separator:
+            return url
+        normalized = scheme.lower()
+        if normalized in {
+            "postgres",
+            "postgresql",
+            "postgres+psycopg",
+            "postgres+psycopg2",
+            "postgresql+psycopg2",
+        }:
+            normalized = "postgresql+psycopg"
+        return f"{normalized}://{rest}"
 
     @field_validator("ai_input_price_per_mtok", "ai_output_price_per_mtok", mode="before")
     @classmethod

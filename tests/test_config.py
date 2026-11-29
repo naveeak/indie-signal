@@ -22,6 +22,18 @@ from project_signal.config import Settings
             "postgresql+psycopg://user:pass@db.example.com/project_signal",
         ),
         (
+            "postgres+psycopg://user:pass@db.example.com/project_signal",
+            "postgresql+psycopg://user:pass@db.example.com/project_signal",
+        ),
+        (
+            "postgres+psycopg2://user:pass@db.example.com/project_signal",
+            "postgresql+psycopg://user:pass@db.example.com/project_signal",
+        ),
+        (
+            "postgresql+psycopg://user:pass@db.example.com/project_signal",
+            "postgresql+psycopg://user:pass@db.example.com/project_signal",
+        ),
+        (
             "  postgresql://user:pass@db.example.com/project_signal?sslmode=require  ",
             "postgresql+psycopg://user:pass@db.example.com/project_signal?sslmode=require",
         ),

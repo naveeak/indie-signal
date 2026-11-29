@@ -469,11 +469,13 @@ Confirm `DATABASE_URL` uses `cloudsql-proxy` and that the proxy is on the
 
 Compose fails fast with `Set DATABASE_URL in .env`. Add it to `.env`.
 
-**`Can't load plugin: sqlalchemy.dialects:postgres`**
+**`Can't load plugin: sqlalchemy.dialects:postgres` or `postgres.psycopg`**
 
-The URL uses `postgres://` or `postgresql://` without an explicit driver.
-Current releases normalize both forms to `postgresql+psycopg://`, but the image
-must be rebuilt after pulling. You can also fix `.env` immediately:
+The URL uses a scheme SQLAlchemy does not recognize. Current releases normalize
+`postgres://`, `postgresql://`, `postgres+psycopg://`,
+`postgres+psycopg2://`, `postgresql+psycopg2://` and
+`postgresql+psycopg://` to the installed Psycopg 3 driver. The image must be
+rebuilt after pulling. You can also fix `.env` immediately:
 
 ```dotenv
 DATABASE_URL=postgresql+psycopg://signal:PASSWORD@DB_HOST:5432/project_signal
