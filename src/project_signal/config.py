@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     ai_max_json_retries: int = Field(default=2, ge=0, le=5)
     ai_max_requests_per_run: int = Field(default=20, ge=0, le=200)
     ai_timeout_seconds: float = Field(default=90.0, gt=0)
+    ai_reasoning_enabled: bool = True
 
     # --- Telegram --------------------------------------------------------
     telegram_bot_token: str = ""

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 import httpx
 import pytest
 from sqlalchemy import select
@@ -92,6 +94,33 @@ def test_successful_call_validates_and_records_reported_cost(
         assert usage.reported_cost_usd == pytest.approx(0.002)
         assert usage.cost_confidence == "reported"
         assert usage.request_id == "request-1"
+
+
+def test_request_disables_reasoning_and_includes_schema(
+    ai_settings: Settings, db: Database
+) -> None:
+    captured: dict[str, object] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured.update(json.loads(request.content))
+        return _response('{"title": "A title"}')
+
+    with db.session() as session:
+        result = _client(ai_settings, session, handler).complete_json(
+            purpose="test",
+            messages=[{"role": "user", "content": "hi"}],
+            schema=SignalAssessment,
+        )
+        assert result.data is not None
+        payload = captured
+        assert payload["reasoning"] == {"enabled": True}
+        assert "max_tokens" not in payload
+        messages = payload["messages"]
+        assert any(message["role"] == "system" for message in messages)
+        assert any(
+            message["role"] == "system" and "JSON Schema" in message["content"]
+            for message in messages
+        )
 
 
 def test_invalid_json_is_retried_then_succeeds(

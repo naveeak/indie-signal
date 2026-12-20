@@ -116,7 +116,7 @@ class OpenRouterClient:
         schema: type[BaseModel] | None = None,
         model: str | None = None,
         temperature: float = 0.2,
-        max_tokens: int = 2000,
+        max_tokens: int | None = None,
     ) -> AIResult:
         chosen_model = model or self._settings.openrouter_model_reasoning
         if self._settings.ai_dry_run:
@@ -136,6 +136,25 @@ class OpenRouterClient:
             raise AIConfigurationError("no model configured for this request")
 
         conversation = list(messages)
+        if schema is not None:
+            insert_at = 0
+            while (
+                insert_at < len(conversation)
+                and conversation[insert_at].get("role") == "system"
+            ):
+                insert_at += 1
+            conversation.insert(
+                insert_at,
+                {
+                    "role": "system",
+                    "content": (
+                        "Return exactly ONE JSON object matching this JSON Schema. "
+                        "Do not wrap it in another object or list, and do not add "
+                        "markdown fences. JSON Schema: "
+                        + json.dumps(schema.model_json_schema(), separators=(",", ":"))
+                    ),
+                },
+            )
         attempts = 1 + self._settings.ai_max_json_retries
         last_error: str | None = None
         for attempt in range(1, attempts + 1):
@@ -144,10 +163,12 @@ class OpenRouterClient:
                 "model": chosen_model,
                 "messages": conversation,
                 "temperature": temperature,
-                "max_tokens": max_tokens,
                 "response_format": {"type": "json_object"},
+                "reasoning": {"enabled": self._settings.ai_reasoning_enabled},
                 "usage": {"include": True},
             }
+            if max_tokens is not None:
+                payload["max_tokens"] = max_tokens
             response = self._post_with_backoff(payload)
             body = response.json()
             choices = body.get("choices") or []
