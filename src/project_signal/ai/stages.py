@@ -331,6 +331,7 @@ def discover_connections(
     allowed_signals = {str(signal.id)} | {str(item.id) for item in related}
     allowed_docs = {str(doc.id) for _link, doc, _source in docs}
     created: list[Connection] = []
+    seen_pairs: set[tuple[uuid.UUID, uuid.UUID]] = set()
     for proposal in batch.connections:
         ids = [value for value in proposal.signal_ids if value in allowed_signals]
         if len(set(ids)) < 2:
@@ -347,6 +348,10 @@ def discover_connections(
         except ValueError:
             continue
         for left, right in zip(signal_ids, signal_ids[1:], strict=False):
+            pair = (left, right)
+            if pair in seen_pairs:
+                continue
+            seen_pairs.add(pair)
             existing = session.scalar(
                 select(Connection).where(
                     Connection.signal_a_id == left, Connection.signal_b_id == right

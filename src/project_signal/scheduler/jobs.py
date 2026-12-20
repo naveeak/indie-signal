@@ -225,21 +225,23 @@ def job_research(
     results: list[dict[str, Any]] = []
     try:
         for signal in signals:
+            signal_id = str(signal.id)
             try:
                 report = run_research_pipeline(session, settings, signal, client=ai)
                 results.append(
                     {
-                        "signal_id": str(signal.id),
+                        "signal_id": signal_id,
                         "report_id": str(report.id) if report else None,
                         "status": report.status if report else "skipped",
                     }
                 )
             except AIBudgetError as exc:
-                results.append({"signal_id": str(signal.id), "stopped": str(exc)})
+                results.append({"signal_id": signal_id, "stopped": str(exc)})
                 break
             except Exception as exc:  # keep processing other candidates
-                logger.exception("research_failed", extra={"signal_id": str(signal.id)})
-                results.append({"signal_id": str(signal.id), "error": str(exc)[:300]})
+                session.rollback()
+                logger.exception("research_failed", extra={"signal_id": signal_id})
+                results.append({"signal_id": signal_id, "error": str(exc)[:300]})
     finally:
         ai.close()
     return {"candidates": len(signals), "results": results}

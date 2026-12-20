@@ -240,6 +240,39 @@ def test_connections_require_known_evidence_ids(settings: Settings, db: Database
         assert "Mechanism:" in created[0].explanation
 
 
+def test_connections_deduplicate_same_pair_in_one_batch(
+    settings: Settings, db: Database
+) -> None:
+    with db.session() as session:
+        first, first_doc, _source = make_signal(session)
+        second, _second_doc, _source2 = make_signal(session, title="Second signal")
+        proposal = {
+            "connections": [
+                {
+                    "signal_ids": [str(first.id), str(second.id)],
+                    "relationship": "Shared policy pressure",
+                    "mechanism": "Both respond to export controls.",
+                    "supporting_evidence_ids": [str(first_doc.id)],
+                    "confidence_label": "low",
+                    "rationale": "test",
+                },
+                {
+                    "signal_ids": [str(second.id), str(first.id)],
+                    "relationship": "Same link restated",
+                    "mechanism": "The same mechanism.",
+                    "supporting_evidence_ids": [str(first_doc.id)],
+                    "confidence_label": "low",
+                    "rationale": "duplicate",
+                },
+            ]
+        }
+        created = discover_connections(
+            session, settings, FakeAI(data=proposal), first, [second], []
+        )
+        assert len(created) == 1
+        assert created[0].signal_a_id == min(first.id, second.id, key=str)
+
+
 def test_connections_ignore_unknown_signals(settings: Settings, db: Database) -> None:
     with db.session() as session:
         first, first_doc, _source = make_signal(session)
